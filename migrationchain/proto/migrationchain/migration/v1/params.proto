@@ -1,0 +1,13 @@
+syntax = "proto3";
+package migrationchain.migration.v1;
+
+import "amino/amino.proto";
+import "gogoproto/gogo.proto";
+
+option go_package = "migrationchain/x/migration/types";
+
+// Params defines the parameters for the module.
+message Params {
+  option (amino.name) = "migrationchain/x/migration/Params";
+  option (gogoproto.equal) = true;
+}

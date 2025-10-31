@@ -1,0 +1,84 @@
+syntax = "proto3";
+
+package migrationchain.migration.v1;
+
+import "amino/amino.proto";
+import "cosmos/msg/v1/msg.proto";
+import "cosmos_proto/cosmos.proto";
+import "gogoproto/gogo.proto";
+import "migrationchain/migration/v1/params.proto";
+
+option go_package = "migrationchain/x/migration/types";
+
+// Msg defines the Msg service.
+service Msg {
+  option (cosmos.msg.v1.service) = true;
+
+  // UpdateParams defines a (governance) operation for updating the module
+  // parameters. The authority defaults to the x/gov module account.
+  rpc UpdateParams(MsgUpdateParams) returns (MsgUpdateParamsResponse);
+
+  // CreateMigrationRecord defines the CreateMigrationRecord RPC.
+  rpc CreateMigrationRecord(MsgCreateMigrationRecord) returns (MsgCreateMigrationRecordResponse);
+
+  // UpdateMigrationRecord defines the UpdateMigrationRecord RPC.
+  rpc UpdateMigrationRecord(MsgUpdateMigrationRecord) returns (MsgUpdateMigrationRecordResponse);
+
+  // DeleteMigrationRecord defines the DeleteMigrationRecord RPC.
+  rpc DeleteMigrationRecord(MsgDeleteMigrationRecord) returns (MsgDeleteMigrationRecordResponse);
+}
+
+// MsgUpdateParams is the Msg/UpdateParams request type.
+message MsgUpdateParams {
+  option (cosmos.msg.v1.signer) = "authority";
+  option (amino.name) = "migrationchain/x/migration/MsgUpdateParams";
+
+  // authority is the address that controls the module (defaults to x/gov unless overwritten).
+  string authority = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  // params defines the module parameters to update.
+
+  // NOTE: All parameters must be supplied.
+  Params params = 2 [
+    (gogoproto.nullable) = false,
+    (amino.dont_omitempty) = true
+  ];
+}
+
+// MsgUpdateParamsResponse defines the response structure for executing a
+// MsgUpdateParams message.
+message MsgUpdateParamsResponse {}
+
+// MsgCreateMigrationRecord defines the MsgCreateMigrationRecord message.
+message MsgCreateMigrationRecord {
+  option (cosmos.msg.v1.signer) = "creator";
+  string creator = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  string index = 2;
+  string owner = 3;
+  string data = 4;
+}
+
+// MsgCreateMigrationRecordResponse defines the MsgCreateMigrationRecordResponse message.
+message MsgCreateMigrationRecordResponse {}
+
+// MsgUpdateMigrationRecord defines the MsgUpdateMigrationRecord message.
+message MsgUpdateMigrationRecord {
+  option (cosmos.msg.v1.signer) = "creator";
+  string creator = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  string index = 2;
+  string owner = 3;
+  string data = 4;
+}
+
+// MsgUpdateMigrationRecordResponse defines the MsgUpdateMigrationRecordResponse message.
+message MsgUpdateMigrationRecordResponse {}
+
+// MsgDeleteMigrationRecord defines the MsgDeleteMigrationRecord message.
+message MsgDeleteMigrationRecord {
+  option (cosmos.msg.v1.signer) = "creator";
+  string creator = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  string index = 2;
+}
+
+// MsgDeleteMigrationRecordResponse defines the MsgDeleteMigrationRecordResponse message.
+message MsgDeleteMigrationRecordResponse {}

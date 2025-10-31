@@ -1,0 +1,63 @@
+syntax = "proto3";
+
+package migrationchain.migration.v1;
+
+import "amino/amino.proto";
+import "cosmos/base/query/v1beta1/pagination.proto";
+import "gogoproto/gogo.proto";
+import "google/api/annotations.proto";
+import "migrationchain/migration/v1/migration_record.proto";
+import "migrationchain/migration/v1/params.proto";
+
+option go_package = "migrationchain/x/migration/types";
+
+// Query defines the gRPC querier service.
+service Query {
+  // Parameters queries the parameters of the module.
+  rpc Params(QueryParamsRequest) returns (QueryParamsResponse) {
+    option (google.api.http).get = "/migrationchain/migration/v1/params";
+  }
+
+  // ListMigrationRecord Queries a list of MigrationRecord items.
+  rpc GetMigrationRecord(QueryGetMigrationRecordRequest) returns (QueryGetMigrationRecordResponse) {
+    option (google.api.http).get = "/migrationchain/migration/v1/migration_record/{index}";
+  }
+
+  // ListMigrationRecord defines the ListMigrationRecord RPC.
+  rpc ListMigrationRecord(QueryAllMigrationRecordRequest) returns (QueryAllMigrationRecordResponse) {
+    option (google.api.http).get = "/migrationchain/migration/v1/migration_record";
+  }
+}
+
+// QueryParamsRequest is request type for the Query/Params RPC method.
+message QueryParamsRequest {}
+
+// QueryParamsResponse is response type for the Query/Params RPC method.
+message QueryParamsResponse {
+  // params holds all the parameters of this module.
+  Params params = 1 [
+    (gogoproto.nullable) = false,
+    (amino.dont_omitempty) = true
+  ];
+}
+
+// QueryGetMigrationRecordRequest defines the QueryGetMigrationRecordRequest message.
+message QueryGetMigrationRecordRequest {
+  string index = 1;
+}
+
+// QueryGetMigrationRecordResponse defines the QueryGetMigrationRecordResponse message.
+message QueryGetMigrationRecordResponse {
+  MigrationRecord migration_record = 1 [(gogoproto.nullable) = false];
+}
+
+// QueryAllMigrationRecordRequest defines the QueryAllMigrationRecordRequest message.
+message QueryAllMigrationRecordRequest {
+  cosmos.base.query.v1beta1.PageRequest pagination = 1;
+}
+
+// QueryAllMigrationRecordResponse defines the QueryAllMigrationRecordResponse message.
+message QueryAllMigrationRecordResponse {
+  repeated MigrationRecord migration_record = 1 [(gogoproto.nullable) = false];
+  cosmos.base.query.v1beta1.PageResponse pagination = 2;
+}

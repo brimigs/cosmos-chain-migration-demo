@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package migrationchain.migration.v1;
+
+import "amino/amino.proto";
+import "gogoproto/gogo.proto";
+import "migrationchain/migration/v1/migration_record.proto";
+import "migrationchain/migration/v1/params.proto";
+
+option go_package = "migrationchain/x/migration/types";
+
+// GenesisState defines the migration module's genesis state.
+message GenesisState {
+  // params defines all the parameters of the module.
+  Params params = 1 [
+    (gogoproto.nullable) = false,
+    (amino.dont_omitempty) = true
+  ];
+  repeated MigrationRecord migration_record_map = 2 [(gogoproto.nullable) = false];
+}

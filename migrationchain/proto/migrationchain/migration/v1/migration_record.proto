@@ -1,0 +1,12 @@
+syntax = "proto3";
+package migrationchain.migration.v1;
+
+option go_package = "migrationchain/x/migration/types";
+
+// MigrationRecord defines the MigrationRecord message.
+message MigrationRecord {
+  string index = 1;
+  string owner = 2;
+  string data = 3;
+  string creator = 4;
+}
